@@ -22,8 +22,8 @@
     // can't loosen its own walls (e.g. add an initializeCommand that runs on your host).
     "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly",
 
-    // Keep Linux-built deps out of the host checkout (the host has its own
-    // macOS .venv / node_modules, which contain incompatible native binaries).
+    // Keep the container's deps out of the host checkout: the host has its own .venv /
+    // node_modules, built against its own Python and toolchain, and the two would clobber each other.
     "source=${localWorkspaceFolderBasename}-venv,target=${containerWorkspaceFolder}/.venv,type=volume",
     "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume",
   ],
