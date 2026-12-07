@@ -47,8 +47,8 @@
 
 <aside class="peek" aria-label="Preview">
   <div class="row bar">
-    <span class="muted small"
-      >{move
+    <span class="muted small">
+      {move
         ? move.source.label
         : character
           ? `${pb?.name ?? ''} · ${character.owner ?? 'unowned'}`
@@ -56,8 +56,8 @@
             ? record.data.kind
             : sheet
               ? 'Shared sheet'
-              : ''}</span
-    >
+              : ''}
+    </span>
     <span class="grow"></span>
     <button class="ghost small" onclick={() => go(place)} title="Open this as the page">Open</button>
     <button class="ghost small" onclick={unpeek} title="Close (esc)">✕</button>
@@ -70,15 +70,18 @@
       {#if move.move.roll && mineWithMove}
         <button
           class="small primary"
-          onclick={() => openRoll({ characterId: mineWithMove.id, sharedId: null, move: move.move })}>Roll</button
+          onclick={() => openRoll({ characterId: mineWithMove.id, sharedId: null, move: move.move })}
         >
+          Roll
+        </button>
       {/if}
       <button
         class="small"
         onclick={() =>
           send({ type: 'share_move', character_id: mineWithMove?.id ?? null, move_id: move.move.id }).catch(() => {})}
-        >Show the table</button
       >
+        Show the table
+      </button>
     </div>
     {#if holders.length}
       <p class="small muted who">
@@ -86,8 +89,10 @@
         {#each holders as row, i}<!--
           -->{i > 0 ? ', ' : ' '}<button
             class="linky"
-            onclick={() => peekAt({ kind: 'character', id: row.id })}>{row.data.name || 'Unnamed'}</button
-          ><!--
+            onclick={() => peekAt({ kind: 'character', id: row.id })}
+          >
+            {row.data.name || 'Unnamed'}
+          </button><!--
         -->{/each}
       </p>
     {/if}

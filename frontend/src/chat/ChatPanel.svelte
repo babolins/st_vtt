@@ -100,11 +100,11 @@
           <MoveChatCard message={m} />
         {:else if m.kind === 'request'}
           <div class="req">
-            <span
-              ><strong>{m.author}</strong> asks <strong>{m.payload.to}</strong> to roll
+            <span>
+              <strong>{m.author}</strong> asks <strong>{m.payload.to}</strong> to roll
               <em>{m.payload.label}</em>{#if m.payload.stat}
-                (+{m.payload.stat.toUpperCase()}){/if}</span
-            >
+                (+{m.payload.stat.toUpperCase()}){/if}
+            </span>
             {#if m.payload.answered}
               <span class="muted small">✓ rolled</span>
             {:else if m.payload.to === app.me?.name}

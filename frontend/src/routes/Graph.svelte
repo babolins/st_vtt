@@ -188,9 +188,9 @@
             r={n.kind === 'character' ? 9 : 6}
             style={n.kind === 'character' ? `fill: ${userColor(n.name)}` : ''}
           />
-          <text x={n.x} y={n.y - 13} text-anchor="middle"
-            >{n.name}{#if n.hidden}&nbsp;·&nbsp;GM{/if}</text
-          >
+          <text x={n.x} y={n.y - 13} text-anchor="middle">
+            {n.name}{#if n.hidden}&nbsp;·&nbsp;GM{/if}
+          </text>
         </g>
       {/each}
     </svg>

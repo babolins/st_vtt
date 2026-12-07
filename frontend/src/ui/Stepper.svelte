@@ -34,9 +34,9 @@
 
 <span class="stepper" class:big>
   {#if label}<span class="lbl">{label}</span>{/if}
-  <button class="small" onclick={() => set(value - 1)} disabled={disabled || value <= min} aria-label="decrease"
-    >−</button
-  >
+  <button class="small" onclick={() => set(value - 1)} disabled={disabled || value <= min} aria-label="decrease">
+    −
+  </button>
   <input
     type="number"
     {value}
@@ -46,9 +46,9 @@
     use:presence={pres}
     onchange={(e) => set(Number((e.target as HTMLInputElement).value))}
   />
-  <button class="small" onclick={() => set(value + 1)} disabled={disabled || value >= max} aria-label="increase"
-    >+</button
-  >
+  <button class="small" onclick={() => set(value + 1)} disabled={disabled || value >= max} aria-label="increase">
+    +
+  </button>
 </span>
 
 <style>

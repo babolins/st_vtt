@@ -255,8 +255,10 @@
               onclick={() => {
                 setNames(l.label, n);
                 p?.('/name', n);
-              }}>{n}</button
+              }}
             >
+              {n}
+            </button>
           {/each}
         </div>
       {/each}
@@ -264,11 +266,11 @@
   {:else if s.type === 'table'}
     <div style="overflow-x:auto">
       <table class="grid">
-        <thead
-          ><tr
-            >{#each s.columns as c}<th>{c.label}</th>{/each}{#if editable}<th></th>{/if}</tr
-          ></thead
-        >
+        <thead>
+          <tr>
+            {#each s.columns as c}<th>{c.label}</th>{/each}{#if editable}<th></th>{/if}
+          </tr>
+        </thead>
         <tbody>
           {#each arr as row (row.id)}
             {@const rp = rowPath(row)}
@@ -303,8 +305,10 @@
                       <button
                         class="small primary"
                         onclick={() => rollCell(row, c)}
-                        disabled={!String(row[c.id] ?? '').trim()}>Roll</button
+                        disabled={!String(row[c.id] ?? '').trim()}
                       >
+                        Roll
+                      </button>
                     </span>
                   {:else if c.type === 'select'}
                     <select
@@ -321,9 +325,9 @@
                   {/if}
                 </td>
               {/each}
-              {#if editable}<td
-                  ><button class="ghost small danger" onclick={() => removeRow(row)} title="Remove row">✕</button></td
-                >{/if}
+              {#if editable}<td>
+                  <button class="ghost small danger" onclick={() => removeRow(row)} title="Remove row">✕</button>
+                </td>{/if}
             </tr>
           {/each}
         </tbody>

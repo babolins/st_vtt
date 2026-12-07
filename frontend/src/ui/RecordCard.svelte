@@ -55,18 +55,14 @@
   <DebouncedText value={doc.name} onchange={(v) => p('/name', v)} class="name" placeholder="Name" />
 
   <div class="fields">
-    <label
-      >Pronouns<DebouncedText value={doc.pronouns} onchange={(v) => p('/pronouns', v)} placeholder="they/them" /></label
-    >
+    <label>
+      Pronouns<DebouncedText value={doc.pronouns} onchange={(v) => p('/pronouns', v)} placeholder="they/them" />
+    </label>
     <label>Role<DebouncedText value={doc.role} onchange={(v) => p('/role', v)} placeholder="publican, smith…" /></label>
     <label>Home<DebouncedText value={doc.home} onchange={(v) => p('/home', v)} placeholder="Stonetop" /></label>
-    <label
-      >Standing<DebouncedText
-        value={doc.status}
-        onchange={(v) => p('/status', v)}
-        placeholder="alive, dead, retired…"
-      /></label
-    >
+    <label>
+      Standing<DebouncedText value={doc.status} onchange={(v) => p('/status', v)} placeholder="alive, dead, retired…" />
+    </label>
   </div>
 
   <div class="ties">
@@ -77,17 +73,18 @@
         <button
           class="linky"
           onclick={() => peek(app.characters[t.to] ? { kind: 'character', id: t.to } : { kind: 'record', id: t.to })}
-          >{nameOf(t.to)}</button
         >
+          {nameOf(t.to)}
+        </button>
         <DebouncedText
           value={t.note}
           onchange={(v) => p(`/ties/${at(t.id)}/note`, v)}
           placeholder="how so?"
           class="tnote"
         />
-        <button class="ghost small danger" title="Remove tie" onclick={() => p(`/ties/${at(t.id)}`, null, 'remove')}
-          >✕</button
-        >
+        <button class="ghost small danger" title="Remove tie" onclick={() => p(`/ties/${at(t.id)}`, null, 'remove')}>
+          ✕
+        </button>
       </div>
     {/each}
     <div class="row addtie">
@@ -142,8 +139,8 @@
   {/if}
 
   {#if isGm()}
-    <label class="block secret"
-      >What really happened <span class="muted small">— GM only</span>
+    <label class="block secret">
+      What really happened <span class="muted small">— GM only</span>
       <DebouncedText
         value={doc.secret ?? ''}
         onchange={(v) => p('/secret', v)}

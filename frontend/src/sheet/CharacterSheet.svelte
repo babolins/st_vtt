@@ -151,8 +151,9 @@
       </select>
     {/if}
     <button class="ghost small" onclick={exportJson} title="Export JSON">⇩</button>
-    {#if editable}<button class="ghost small danger" onclick={() => (confirmDelete = true)} title="Delete">🗑</button
-      >{/if}
+    {#if editable}<button class="ghost small danger" onclick={() => (confirmDelete = true)} title="Delete">
+        🗑
+      </button>{/if}
   {/snippet}
 
   {#if !pb}

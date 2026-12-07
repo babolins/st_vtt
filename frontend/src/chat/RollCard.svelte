@@ -96,9 +96,9 @@
       <div class="row actions">
         <span class="muted small">Which debility?</span>
         {#each debilities as d}
-          <button class="small" disabled={!!character?.data.debilities[d.id]} onclick={() => apply(choosing!, d.id)}
-            >{d.label}</button
-          >
+          <button class="small" disabled={!!character?.data.debilities[d.id]} onclick={() => apply(choosing!, d.id)}>
+            {d.label}
+          </button>
         {/each}
       </div>
     {/if}

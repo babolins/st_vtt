@@ -72,8 +72,9 @@
         <div class="row top">
           <strong>{ins.name}</strong><span class="tag">{ins.kind}</span>
           <span class="grow"></span>
-          {#if editable}<button class="ghost small danger" title="Remove insert" onclick={() => remove(ins)}>✕</button
-            >{/if}
+          {#if editable}<button class="ghost small danger" title="Remove insert" onclick={() => remove(ins)}>
+              ✕
+            </button>{/if}
         </div>
         {#if ins.blurb}<p class="muted small">{@html renderInline(ins.blurb)}</p>{/if}
         {#if ins.description}<Markdown text={ins.description} />{/if}

@@ -92,8 +92,8 @@
     {#if sharedId}
       <div class="muted small">Rolling for <strong>{sheet?.data.name ?? 'a shared sheet'}</strong></div>
     {:else if candidates.length > 1}
-      <label class="field"
-        >Character
+      <label class="field">
+        Character
         <select bind:value={characterId}>
           {#each candidates as c}<option value={c.id}>{c.data.name || '(unnamed)'}</option>{/each}
         </select>
@@ -104,9 +104,10 @@
       <div class="row">
         <span class="muted small lbl">Stat</span>
         {#each statChoices as s}
-          <button class="small" class:primary={stat === s} onclick={() => (stat = s)}
-            >{statLabel(s)} {fmtMod(doc?.stats[s] ?? 0)}</button
-          >
+          <button class="small" class:primary={stat === s} onclick={() => (stat = s)}>
+            {statLabel(s)}
+            {fmtMod(doc?.stats[s] ?? 0)}
+          </button>
         {/each}
       </div>
     {:else if statChoices.length === 1}
@@ -135,14 +136,14 @@
     <div class="row opts">
       <label><input type="checkbox" bind:checked={adv} /> advantage</label>
       <label><input type="checkbox" bind:checked={disadv} /> disadvantage</label>
-      <span class="row"
-        ><span class="muted small">bonus</span><Stepper
+      <span class="row">
+        <span class="muted small">bonus</span><Stepper
           value={bonus}
           min={MIN_BONUS}
           max={MAX_BONUS}
           onchange={(v) => (bonus = v)}
-        /></span
-      >
+        />
+      </span>
       <label><input type="checkbox" bind:checked={gmOnly} /> GM only</label>
     </div>
 
@@ -160,8 +161,10 @@
             send({ type: 'share_move', character_id: sharedId ? null : characterId, move_id: req.move!.id }).catch(
               () => {},
             );
-          }}>Share text</button
+          }}
         >
+          Share text
+        </button>
       {/if}
       <span class="grow"></span>
       <button onclick={onclose}>Cancel</button>

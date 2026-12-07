@@ -9,13 +9,13 @@
 </script>
 
 <div class="identity">
-  <label class="f name"
-    >Name <DebouncedText value={doc.name} path={'/name'} readonly={!editable} placeholder="Name" /></label
-  >
+  <label class="f name">
+    Name <DebouncedText value={doc.name} path={'/name'} readonly={!editable} placeholder="Name" />
+  </label>
   <label class="f">Pronouns <DebouncedText value={doc.pronouns} path={'/pronouns'} readonly={!editable} /></label>
-  <label class="f look"
-    >Look <DebouncedText value={doc.look} path={'/look'} readonly={!editable} placeholder="How do they look?" /></label
-  >
+  <label class="f look">
+    Look <DebouncedText value={doc.look} path={'/look'} readonly={!editable} placeholder="How do they look?" />
+  </label>
   {#if pb?.blurb}<p class="muted small blurb">{@html renderInline(pb.blurb)}</p>{/if}
 </div>
 
