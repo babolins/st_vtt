@@ -1,6 +1,9 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+# postCreate runs before postStart, so bring the firewall up now to install dependencies behind it.
+sudo /usr/local/bin/init-firewall.sh
+
 uv sync
 (cd frontend && npm ci && npm run build)
 
