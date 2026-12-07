@@ -25,7 +25,7 @@
     // Keep the container's deps out of the host checkout: the host has its own .venv /
     // node_modules, built against its own Python and toolchain, and the two would clobber each other.
     "source=${localWorkspaceFolderBasename}-venv,target=${containerWorkspaceFolder}/.venv,type=volume",
-    "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume",
+    "source=${localWorkspaceFolderBasename}-node_modules,target=${containerWorkspaceFolder}/frontend/node_modules,type=volume"
   ],
   "containerEnv": {
     // The uv cache and the workspace volume are on different filesystems, so hardlinks fail.
