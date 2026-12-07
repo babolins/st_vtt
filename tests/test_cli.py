@@ -15,6 +15,8 @@ PACK = ROOT / "content" / "example"
 @pytest.fixture
 def config_file(tmp_path, monkeypatch):
     """A good config in an empty working directory, as config.json."""
+    # Found as the default only while nothing points elsewhere (the dev container does).
+    monkeypatch.delenv("ST_VTT_CONFIG", raising=False)
     monkeypatch.chdir(tmp_path)
     path = tmp_path / "config.json"
     path.write_text(
@@ -83,6 +85,15 @@ def test_serve_is_the_default(config_file, served, argv):
     [(app, kwargs)] = served
     assert app.state.config.port == 8123
     assert kwargs == {"host": "127.0.0.1", "port": 8123}
+
+
+def test_serve_uses_st_vtt_config_over_the_default(config_file, served, monkeypatch, tmp_path):
+    (tmp_path / "elsewhere").mkdir()
+    monkeypatch.chdir(tmp_path / "elsewhere")
+    monkeypatch.setenv("ST_VTT_CONFIG", str(config_file))
+    assert main([]) == 0
+    [(app, _)] = served
+    assert app.state.config.port == 8123
 
 
 def test_serve_with_reload_hands_uvicorn_a_factory_that_finds_the_config(config_file, served, monkeypatch, tmp_path):
