@@ -110,9 +110,9 @@
   {#if peeked}
     <Peek place={peeked} />
   {/if}
-  <button class="fab primary" onclick={() => (chatOpen = !chatOpen)} aria-label="toggle chat"
-    >💬 <span class="small">{unread}</span></button
-  >
+  <button class="fab primary" onclick={() => (chatOpen = !chatOpen)} aria-label="toggle chat">
+    💬 <span class="small">{unread}</span>
+  </button>
 </div>
 
 {#if dialogs.roll}

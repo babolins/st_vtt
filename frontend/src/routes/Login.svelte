@@ -53,9 +53,9 @@
   <form class="card box stack" onsubmit={submit}>
     <div class="row">
       <h1 class="grow">Shared Table <span class="muted small tagline">st_vtt</span></h1>
-      <button type="button" class="ghost small" onclick={() => (theme = nextTheme())} title="Theme: light, dark, paper"
-        >{THEME_GLYPH[theme]}</button
-      >
+      <button type="button" class="ghost small" onclick={() => (theme = nextTheme())} title="Theme: light, dark, paper">
+        {THEME_GLYPH[theme]}
+      </button>
     </div>
     <p class="muted">Who are you?</p>
     <div class="who">
@@ -76,12 +76,12 @@
     {#if elsewhere}
       <div class="notice">
         <span><strong>{selected}</strong> is already signed in on another device.</span>
-        <span class="row"
-          ><button type="button" class="small" onclick={() => submit(null, true)} disabled={busy}
-            >Sign in here anyway</button
-          >
-          <span class="muted small">(signs the other device out)</span></span
-        >
+        <span class="row">
+          <button type="button" class="small" onclick={() => submit(null, true)} disabled={busy}>
+            Sign in here anyway
+          </button>
+          <span class="muted small">(signs the other device out)</span>
+        </span>
       </div>
     {/if}
     <button class="primary" disabled={!selected || busy}>Enter</button>

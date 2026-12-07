@@ -97,8 +97,8 @@
       {#if a.questions?.length}
         <div class="qs">
           {#each a.questions as q, qi}
-            <label class="q"
-              >{q}
+            <label class="q">
+              {q}
               <DebouncedText
                 value={a.answers?.[String(qi)] ?? ''}
                 path={`${base}/answers/${qi}`}

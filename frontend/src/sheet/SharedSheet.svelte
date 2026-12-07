@@ -77,8 +77,8 @@
     <div class="row head">
       <label class="f grow">Name <DebouncedText value={doc.name} path="/name" /></label>
       {#if def.sizes.length}
-        <label class="f"
-          >Size
+        <label class="f">
+          Size
           <select
             value={doc.size}
             use:presence={{ entity: 'shared', id: row.id, path: '/size' }}

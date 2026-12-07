@@ -49,8 +49,9 @@
       class="ghost small"
       title="Post this move to the chat"
       onclick={() => send({ type: 'share_move', character_id: characterId, move_id: move.id }).catch(() => {})}
-      >Share</button
     >
+      Share
+    </button>
     {#if move.roll && canRoll}
       <button class="small primary" onclick={() => openRoll({ characterId, sharedId, move })}>Roll</button>
     {/if}

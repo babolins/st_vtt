@@ -65,9 +65,9 @@
 {#if option.note}
   <div class="opt note">
     <span class="body">
-      <strong>{@html renderInline(option.label)}</strong>{#if option.text}<span class="muted"
-          >&nbsp;— {@html renderInline(option.text)}</span
-        >{/if}
+      <strong>{@html renderInline(option.label)}</strong>{#if option.text}<span class="muted">
+          &nbsp;— {@html renderInline(option.text)}
+        </span>{/if}
     </span>
     <Tracks
       tracks={option.tracks}
@@ -98,9 +98,9 @@
       />
     {/if}
     <span class="body">
-      <strong>{@html renderInline(option.label)}</strong>{#if option.text}<span class="muted"
-          >&nbsp;— {@html renderInline(option.text)}</span
-        >{/if}
+      <strong>{@html renderInline(option.label)}</strong>{#if option.text}<span class="muted">
+          &nbsp;— {@html renderInline(option.text)}
+        </span>{/if}
     </span>
     {#if selected}
       <Tracks

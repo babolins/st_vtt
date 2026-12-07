@@ -122,9 +122,9 @@
 <div class="gmbar row">
   <span class="group row">
     <span class="muted small">Ask</span>
-    <select bind:value={reqUser}
-      >{#each app.users as u}<option value={u.name}>{u.name}</option>{/each}</select
-    >
+    <select bind:value={reqUser}>
+      {#each app.users as u}<option value={u.name}>{u.name}</option>{/each}
+    </select>
     <span class="muted small">to roll for</span>
     <span class="suggest">
       <input
@@ -159,10 +159,11 @@
                 }}
                 onmouseenter={() => (cursor = i)}
               >
-                <span class="hname"
-                  >{#each splitMarks(h.entry.move.name, h.marks) as part}<span class:mark={part.hit}>{part.text}</span
-                    >{/each}</span
-                >
+                <span class="hname">
+                  {#each splitMarks(h.entry.move.name, h.marks) as part}<span class:mark={part.hit}>
+                      {part.text}
+                    </span>{/each}
+                </span>
                 <span class="muted small">{h.entry.source.label}</span>
                 <kbd class:off={i !== Math.max(cursor, 0)}>Tab</kbd>
                 {#if h.snippet}<span class="snip muted small">{h.snippet}</span>{/if}
@@ -185,8 +186,9 @@
   <span class="group row">
     <span class="muted small">New shared sheet</span>
     <select bind:value={newTemplate}>
-      {#each content.shared_sheets as t}<option value={t.id}>{t.name}{t.visibility === 'gm' ? ' (GM only)' : ''}</option
-        >{/each}
+      {#each content.shared_sheets as t}<option value={t.id}>
+          {t.name}{t.visibility === 'gm' ? ' (GM only)' : ''}
+        </option>{/each}
     </select>
     <input type="text" placeholder="name (optional)" bind:value={newName} style="width:10em" />
     <button class="small" onclick={createShared} disabled={!newTemplate}>Create</button>

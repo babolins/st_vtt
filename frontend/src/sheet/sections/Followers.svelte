@@ -40,35 +40,35 @@
   {#snippet right()}
     {#if editable}<button class="small" onclick={add}>+ Follower</button>{/if}
   {/snippet}
-  <datalist id="follower-tags"
-    >{#each rules.tags as t}<option value={t}></option>{/each}</datalist
-  >
-  <datalist id="follower-costs"
-    >{#each rules.costs as t}<option value={t}></option>{/each}</datalist
-  >
-  <datalist id="follower-instincts"
-    >{#each rules.instincts as t}<option value={t}></option>{/each}</datalist
-  >
+  <datalist id="follower-tags">
+    {#each rules.tags as t}<option value={t}></option>{/each}
+  </datalist>
+  <datalist id="follower-costs">
+    {#each rules.costs as t}<option value={t}></option>{/each}
+  </datalist>
+  <datalist id="follower-instincts">
+    {#each rules.instincts as t}<option value={t}></option>{/each}
+  </datalist>
 
   {#each list as f (f.id)}
     {@const base = `/followers/${at(f.id)}`}
     <div class="follower">
       <div class="row top">
         <DebouncedText class="fname" value={f.name} path={`${base}/name`} readonly={!editable} placeholder="Name" />
-        <label class="small"
-          ><input
+        <label class="small">
+          <input
             type="checkbox"
             checked={!!f.is_group}
             disabled={!editable}
             onchange={(e) => p(`${base}/is_group`, (e.target as HTMLInputElement).checked)}
-          /> group</label
-        >
+          /> group
+        </label>
         <span class="grow"></span>
         {#if editable}<button class="ghost small danger" onclick={() => p(base, null, 'remove')}>✕</button>{/if}
       </div>
       <div class="grid2">
-        <label
-          >Tags <DebouncedText
+        <label>
+          Tags <DebouncedText
             value={(f.tags ?? []).join(', ')}
             onchange={(v) =>
               p(
@@ -80,8 +80,8 @@
               )}
             readonly={!editable}
             placeholder="warrior, brave"
-          /></label
-        >
+          />
+        </label>
         <label>Instinct <DebouncedText value={f.instinct} path={`${base}/instinct`} readonly={!editable} /></label>
         <label>Cost <DebouncedText value={f.cost} path={`${base}/cost`} readonly={!editable} /></label>
         <span class="row">
@@ -127,36 +127,24 @@
           />
         </span>
         {#each rules.fields as c}
-          <label
-            >{c.label}
+          <label>
+            {c.label}
             <DebouncedText
               value={String(f.fields?.[c.id] ?? '')}
               path={`${base}/fields/${c.id}`}
               readonly={!editable}
-            /></label
-          >
+            />
+          </label>
         {/each}
-        <label class="wide"
-          >Moves <DebouncedText
-            multiline
-            rows={2}
-            value={f.moves ?? ''}
-            path={`${base}/moves`}
-            readonly={!editable}
-          /></label
-        >
-        <label class="wide"
-          >Gear <DebouncedText value={f.gear ?? ''} path={`${base}/gear`} readonly={!editable} /></label
-        >
-        <label class="wide"
-          >Notes <DebouncedText
-            multiline
-            rows={2}
-            value={f.notes ?? ''}
-            path={`${base}/notes`}
-            readonly={!editable}
-          /></label
-        >
+        <label class="wide">
+          Moves <DebouncedText multiline rows={2} value={f.moves ?? ''} path={`${base}/moves`} readonly={!editable} />
+        </label>
+        <label class="wide">
+          Gear <DebouncedText value={f.gear ?? ''} path={`${base}/gear`} readonly={!editable} />
+        </label>
+        <label class="wide">
+          Notes <DebouncedText multiline rows={2} value={f.notes ?? ''} path={`${base}/notes`} readonly={!editable} />
+        </label>
       </div>
       {#if f.is_group}
         <div class="members">
@@ -178,8 +166,10 @@
           {/each}
           {#if editable}<button
               class="small"
-              onclick={() => p(`${base}/members/-`, { id: uid(), name: '', hp: f.hp?.max ?? 3 })}>+ Member</button
-            >{/if}
+              onclick={() => p(`${base}/members/-`, { id: uid(), name: '', hp: f.hp?.max ?? 3 })}
+            >
+              + Member
+            </button>{/if}
         </div>
       {/if}
     </div>

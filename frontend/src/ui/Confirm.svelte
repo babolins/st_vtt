@@ -18,7 +18,9 @@
       onclick={() => {
         onyes();
         onclose();
-      }}>Yes</button
+      }}
     >
+      Yes
+    </button>
   </div>
 </Modal>

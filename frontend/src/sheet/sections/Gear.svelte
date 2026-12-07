@@ -68,40 +68,39 @@
     {#if editable}<button class="small" onclick={add}>+ Item</button>{/if}
   {/snippet}
   {#if content.pack.gear_tags.length}
-    <datalist id="gear-tags"
-      >{#each content.pack.gear_tags as t}<option value={t}></option>{/each}</datalist
-    >
+    <datalist id="gear-tags">
+      {#each content.pack.gear_tags as t}<option value={t}></option>{/each}
+    </datalist>
   {/if}
   <div style="overflow-x:auto">
     <table class="grid">
-      <thead
-        ><tr
-          ><th>Item</th><th>Tags</th><th>Bulk</th><th>Uses</th><th>Ammo</th><th>Notes</th>{#if editable}<th
-            ></th>{/if}</tr
-        ></thead
-      >
+      <thead>
+        <tr>
+          <th>Item</th><th>Tags</th><th>Bulk</th><th>Uses</th><th>Ammo</th><th>Notes</th>{#if editable}<th></th>{/if}
+        </tr>
+      </thead>
       <tbody>
         {#each items as item (item.id)}
           {@const base = itemPath(item)}
           <tr>
             <td><DebouncedText value={item.name} path={`${base}/name`} readonly={!editable} placeholder="Item" /></td>
-            <td
-              ><DebouncedText
+            <td>
+              <DebouncedText
                 value={(item.tags ?? []).join(', ')}
                 onchange={(v) => setTags(item, v)}
                 readonly={!editable}
                 placeholder="hand, close"
-              /></td
-            >
-            <td
-              ><Stepper
+              />
+            </td>
+            <td>
+              <Stepper
                 value={Number(item.bulk) || 0}
                 min={0}
                 onchange={(v) => p(`${base}/bulk`, v)}
                 path={`${base}/bulk`}
                 disabled={!editable}
-              /></td
-            >
+              />
+            </td>
             <td>
               {#if item.uses}
                 <span class="row" style="gap:.3em">
@@ -140,9 +139,9 @@
                     path={`${base}/statuses_marked`}
                     disabled={!editable}
                   />
-                  {#if editable}<button class="ghost small" onclick={() => toggleAmmo(item)} title="No ammo track"
-                      >✕</button
-                    >{/if}
+                  {#if editable}<button class="ghost small" onclick={() => toggleAmmo(item)} title="No ammo track">
+                      ✕
+                    </button>{/if}
                 </span>
               {:else if editable}
                 <button class="ghost small" onclick={() => toggleAmmo(item)}>+ ammo</button>

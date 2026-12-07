@@ -49,9 +49,9 @@
     {#if isGm()}
       <button class="small" class:primary={gmOpen} onclick={() => (gmOpen = !gmOpen)}>GM tools</button>
     {/if}
-    <button class="ghost small" onclick={() => (theme = nextTheme())} title="Theme: light, dark, paper"
-      >{THEME_GLYPH[theme]}</button
-    >
+    <button class="ghost small" onclick={() => (theme = nextTheme())} title="Theme: light, dark, paper">
+      {THEME_GLYPH[theme]}
+    </button>
     <button class="ghost small" onclick={logout} title="Log out">Log out</button>
   </div>
   {#if gmOpen && isGm()}

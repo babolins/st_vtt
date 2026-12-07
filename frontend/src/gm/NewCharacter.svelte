@@ -41,8 +41,8 @@
 
 <Modal title="New character" {onclose}>
   <div class="stack">
-    <label
-      >Playbook
+    <label>
+      Playbook
       <select bind:value={playbook}>
         {#each content.playbooks as p}<option value={p.id}>{p.name}</option>{/each}
       </select>
@@ -52,8 +52,8 @@
     {/if}
     <label>Name <input type="text" bind:value={name} placeholder="(pick later)" /></label>
     {#if isGm()}
-      <label
-        >Owner
+      <label>
+        Owner
         <select bind:value={owner}>
           {#each app.users as u}<option value={u.name}>{u.name}</option>{/each}
         </select>

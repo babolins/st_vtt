@@ -97,9 +97,9 @@
             />
             <div class="nudge">
               <button class="ghost small" disabled={i === 0} onclick={() => move(i, -1)} title="Earlier">↑</button>
-              <button class="ghost small" disabled={i === events.length - 1} onclick={() => move(i, 1)} title="Later"
-                >↓</button
-              >
+              <button class="ghost small" disabled={i === events.length - 1} onclick={() => move(i, 1)} title="Later">
+                ↓
+              </button>
             </div>
           </div>
           <div class="what">
@@ -131,8 +131,9 @@
                 <button
                   class="pill who-pill"
                   onclick={() => peek(app.characters[id] ? { kind: 'character', id } : { kind: 'record', id })}
-                  >{nameOf(id)}</button
                 >
+                  {nameOf(id)}
+                </button>
               {/each}
               <select
                 class="small"
@@ -145,8 +146,9 @@
               >
                 <option value="">+ who</option>
                 {#each people as person}
-                  {#if !(row.data.involves ?? []).includes(person.id)}<option value={person.id}>{person.name}</option
-                    >{/if}
+                  {#if !(row.data.involves ?? []).includes(person.id)}<option value={person.id}>
+                      {person.name}
+                    </option>{/if}
                 {/each}
               </select>
               {#if isGm()}

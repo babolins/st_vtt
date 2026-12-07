@@ -46,8 +46,9 @@
     <span class="grow"></span>
     <span class="muted small">{timeShort(message.ts)}</span>
   </div>
-  <button class="name" onclick={() => peek({ kind: 'move', id: move.id })} title="Peek at this move">{move.name}</button
-  >
+  <button class="name" onclick={() => peek({ kind: 'move', id: move.id })} title="Peek at this move">
+    {move.name}
+  </button>
   <MoveBody {move} />
 </div>
 

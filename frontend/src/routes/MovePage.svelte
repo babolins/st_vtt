@@ -28,8 +28,10 @@
       {#if found.move.roll && mineWithIt}
         <button
           class="small primary"
-          onclick={() => openRoll({ characterId: mineWithIt.id, sharedId: null, move: found.move })}>Roll</button
+          onclick={() => openRoll({ characterId: mineWithIt.id, sharedId: null, move: found.move })}
         >
+          Roll
+        </button>
       {/if}
       <button
         class="small"
@@ -45,8 +47,10 @@
         {#each holders as row, i}<!--
           -->{i > 0 ? ', ' : ' '}<button
             class="linky"
-            onclick={() => peek({ kind: 'character', id: row.id })}>{row.data.name || 'Unnamed'}</button
-          ><!--
+            onclick={() => peek({ kind: 'character', id: row.id })}
+          >
+            {row.data.name || 'Unnamed'}
+          </button><!--
         -->{/each}
       </p>
     {/if}

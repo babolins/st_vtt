@@ -72,15 +72,15 @@
     <span class="muted">/</span>
     <Stepper value={doc.hp.max} min={1} onchange={(v) => p('/hp/max', v)} path={'/hp/max'} disabled={!editable} />
   </span>
-  <span class="vital"
-    ><span class="lbl">Armor</span><Stepper
+  <span class="vital">
+    <span class="lbl">Armor</span><Stepper
       value={doc.armor}
       min={0}
       onchange={(v) => p('/armor', v)}
       path={'/armor'}
       disabled={!editable}
-    /></span
-  >
+    />
+  </span>
   <span class="vital"><span class="lbl">Damage</span><span class="kbd">{pb?.damage_die ?? '—'}</span></span>
   <span class="vital">
     <span class="lbl">XP</span>
@@ -97,8 +97,9 @@
   <span class="vital">
     <span class="lbl">Level</span>
     <Stepper value={doc.level} min={1} onchange={(v) => p('/level', v)} path={'/level'} disabled={!editable} />
-    {#if editable && canLevel}<button class="small primary" onclick={levelUp} title="Spend {cost} XP">Level up!</button
-      >{/if}
+    {#if editable && canLevel}<button class="small primary" onclick={levelUp} title="Spend {cost} XP">
+        Level up!
+      </button>{/if}
   </span>
 </div>
 

@@ -120,15 +120,16 @@
             <td>{row.data.status}</td>
             <td class="ties">
               {#each row.data.ties as t}
-                <span class="tie"
-                  >{t.type.replace(/-/g, ' ')}
+                <span class="tie">
+                  {t.type.replace(/-/g, ' ')}
                   <button
                     class="linky"
                     onclick={() =>
                       peek(app.characters[t.to] ? { kind: 'character', id: t.to } : { kind: 'record', id: t.to })}
-                    >{nameOf(t.to)}</button
-                  ></span
-                >
+                  >
+                    {nameOf(t.to)}
+                  </button>
+                </span>
               {/each}
             </td>
           </tr>

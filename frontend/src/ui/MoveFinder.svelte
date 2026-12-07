@@ -186,8 +186,9 @@
             >
               <span class="hname">
                 {#if hitFor && flat[cursor] === e && hitFor.marks.length}
-                  {#each splitMarks(e.move.name, hitFor.marks) as part}<span class:mark={part.hit}>{part.text}</span
-                    >{/each}
+                  {#each splitMarks(e.move.name, hitFor.marks) as part}<span class:mark={part.hit}>
+                      {part.text}
+                    </span>{/each}
                 {:else}{e.move.name}{/if}
               </span>
               <span class="hwhere muted small">{e.source.label}</span>

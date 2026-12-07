@@ -144,8 +144,9 @@
           <div class="grow">
             <strong>{m.name}</strong>
             {#if why}<span class="tag warn">{why}</span>{/if}
-            {#if pb?.starting_moves.choose.some((c) => c.from.includes(m.id))}<span class="tag">starting option</span
-              >{/if}
+            {#if pb?.starting_moves.choose.some((c) => c.from.includes(m.id))}<span class="tag">
+                starting option
+              </span>{/if}
             <div class="muted small">{movePreview(m)}</div>
           </div>
           <button class="small" onclick={() => take(m)}>Take</button>
