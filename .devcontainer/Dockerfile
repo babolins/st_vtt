@@ -16,12 +16,13 @@ RUN rm -f /etc/apt/sources.list.d/yarn.list \
     fonts-noto-color-emoji \
   && apt-get clean && rm -rf /var/lib/apt/lists/*
 
-# Claude Code is installed at build time because its download host isn't on the runtime
-# allowlist; rebuild the container to update it. Its config lives in a volume (see
-# devcontainer.json), so the directory must exist with the right owner for the volume to inherit.
+# Claude Code and Antigravity CLI (agy) are installed at build time (rebuild the container
+# to update them). Their config dirs live in volumes (see devcontainer.json), so they must
+# exist with the right owner for the volumes to inherit.
 USER vscode
 RUN curl -fsSL https://claude.ai/install.sh | bash \
-  && mkdir -p /home/vscode/.claude
+  && curl -fsSL https://antigravity.google/cli/install.sh | bash \
+  && mkdir -p /home/vscode/.claude /home/vscode/.gemini
 ENV PATH="/home/vscode/.local/bin:${PATH}"
 USER root
 

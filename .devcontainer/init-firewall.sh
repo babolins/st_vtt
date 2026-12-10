@@ -1,7 +1,8 @@
 #!/bin/bash
 # Default-deny egress firewall for the dev container, adapted from Anthropic's reference
-# Claude Code devcontainer. Allows package registries, VS Code extensions, and Claude, and
-# deliberately does NOT allow GitHub, so nothing in the container can fetch from or push to it.
+# Claude Code devcontainer. Allows package registries, VS Code extensions, Claude, and
+# Google Antigravity, and deliberately does NOT allow GitHub, so nothing in the container
+# can fetch from or push to it.
 #
 # IPs are resolved once, when this runs (every container start). If a CDN rotates addresses
 # and something starts failing, re-run: sudo /usr/local/bin/init-firewall.sh
@@ -21,6 +22,21 @@ ALLOWED_DOMAINS=(
   platform.claude.com
   statsig.com
   sentry.io
+  # Google Antigravity: sign-in, OAuth, and profile
+  accounts.google.com
+  oauth2.googleapis.com
+  www.googleapis.com
+  lh3.googleusercontent.com
+  antigravity.google
+  # Google Antigravity: agent and Cloud Code APIs
+  cloudcode-pa.googleapis.com
+  daily-cloudcode-pa.googleapis.com
+  aicode.googleapis.com
+  aiplatform.googleapis.com
+  # Google Antigravity: backend/CLI binary downloads and updates
+  antigravity-cli-auto-updater-974169037036.us-central1.run.app
+  edgedl.me.gvt1.com
+  storage.googleapis.com
   # VS Code server and marketplace
   marketplace.visualstudio.com
   vscode.blob.core.windows.net
@@ -30,7 +46,7 @@ ALLOWED_DOMAINS=(
 
 # Extension downloads are served from per-publisher hosts; keep this in sync with the
 # publishers of the extensions in devcontainer.json (and their dependencies).
-EXTENSION_PUBLISHERS=(ms-python svelte anthropic)
+EXTENSION_PUBLISHERS=(ms-python svelte anthropic google)
 for publisher in "${EXTENSION_PUBLISHERS[@]}"; do
   ALLOWED_DOMAINS+=("$publisher.gallery.vsassets.io" "$publisher.gallerycdn.vsassets.io")
 done
@@ -157,7 +173,7 @@ for url in https://example.com https://github.com https://api.github.com/zen \
   fi
 done
 for url in https://pypi.org/simple/ https://registry.npmjs.org/ https://api.anthropic.com \
-  https://marketplace.visualstudio.com; do
+  https://antigravity.google https://marketplace.visualstudio.com; do
   if curl -sS --connect-timeout 5 -o /dev/null "$url" 2>/dev/null; then
     echo "OK: $url is reachable"
   else
