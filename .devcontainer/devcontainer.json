@@ -12,6 +12,7 @@
   "runArgs": ["--cap-add=NET_ADMIN", "--cap-add=NET_RAW", "--shm-size=1g"],
   "mounts": [
     "source=st-vtt-claude-config-${devcontainerId},target=/home/vscode/.claude,type=volume",
+    "source=st-vtt-gemini-config-${devcontainerId},target=/home/vscode/.gemini,type=volume",
     // The workspace is shared with the host, and git on the host runs hooks and obeys repo config
     // (core.hooksPath, core.fsmonitor, remote URLs, ...), so keep the container from changing them.
     // Commits still work; commands that write repo config (git config, setting an upstream,
@@ -51,7 +52,12 @@
     "vscode": {
       // Extension downloads come from per-publisher hosts; add any new publisher to
       // EXTENSION_PUBLISHERS in init-firewall.sh.
-      "extensions": ["ms-python.python", "svelte.svelte-vscode", "anthropic.claude-code"],
+      "extensions": [
+        "ms-python.python",
+        "svelte.svelte-vscode",
+        "anthropic.claude-code",
+        "Google.google-antigravity"
+      ],
       "settings": {
         "python.defaultInterpreterPath": "${containerWorkspaceFolder}/.venv/bin/python",
         "python.testing.pytestEnabled": true
